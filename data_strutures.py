@@ -46,24 +46,10 @@ class LinkedList:
     
     def delete(self, target):
         '''Remove the first node with the given value. Return True if found, False if not.'''
-        current = self.head
-        while current:
-            if current.value == target:
-                
-                return True
-            current = current.next
-        return False 
         
     def length(self):
         '''Return the number of nodes in a list. O(n) Time.'''
-        node_list = []
-        current = self.head
-        while current:
-            node_list.append(current.value)
-            current = current.next
-        return len(node_list)
-        
-        
+          
     def to_list(self):
         '''Convert the linked list to a Python list. Returns a list of values. O(n) Time.'''
 
@@ -130,10 +116,13 @@ ll = LinkedList()
 for val in [10, 20, 30, 40, 50]:
     ll.insert_at_end(val)
     
-print(f"="*40)
+print("="*40)
 print("Part 1: Test Methods".center(40))
 print(f"="*40)
 
 ll.display()
 print(ll.length())
+ll.delete(30)
+ll.display()
+print(ll.to_list())
 
