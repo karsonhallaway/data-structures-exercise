@@ -39,16 +39,42 @@ class LinkedList:
         '''Find a value in the list. Return True/False. O(n) Time.'''
         current = self.head
         while current:
-            if current.value == target:
+            if current.value == target:       
                 return True
             current = current.next      # Follow the point to the next node
         return False
     
     def delete(self, target):
         '''Remove the first node with the given value. Return True if found, False if not.'''
+        if self.head is None:       # Case 1: empty list
+            return False
+        
+        if self.head.value == target:        # Case 2: Delete the head
+            self.head = self.head.next
+            return True
+        
+        current = self.head         # Case 3: Look one node ahead
+        while current.next:
+            if current.next.value == target:
+                current.next = current.next.next        
+                return True
+            current = current.next
+            
+        return False    # Case 4: Return False if target not found.
+
         
     def length(self):
         '''Return the number of nodes in a list. O(n) Time.'''
+        if self.head is None:
+            return 0
+        
+        count = 0
+        current = self.head
+        while current:
+            count += 1
+            current = current.next
+        return count
+    
           
     def to_list(self):
         '''Convert the linked list to a Python list. Returns a list of values. O(n) Time.'''
