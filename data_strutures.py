@@ -108,7 +108,20 @@ class LinkedList:
             elif char in mapping.values():
                 stack.append(char)
         return not stack
-        
+
+# === Part 3: Queue Task Processor ===
+class TaskProcessor:
+    def __init__(self):
+        self.queue = deque()
+
+    def add_task(self, name):
+        self.queue.append(name)
+        return self.queue
+    
+    def process_next(self):
+        if self.queue is None or not self.queue:
+            return None
+        return self.queue.popleft()
 
 # Step 3: Test - create a list and add some values
 '''Notice how insert_at_beginning is O(1) you just update two pointers. 
