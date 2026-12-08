@@ -44,6 +44,7 @@ class LinkedList:
             current = current.next      # Follow the point to the next node
         return False
     
+    # === Exercise Part 1: ===
     def delete(self, target):
         '''Remove the first node with the given value. Return True if found, False if not.'''
         if self.head is None:       # Case 1: empty list
@@ -79,7 +80,7 @@ class LinkedList:
         results = [] 
         current = self.head
         while current:
-            results.append(list(current.value))
+            results.append(current.value)
             current = current.next
         return results
     
@@ -92,8 +93,24 @@ class LinkedList:
             current = current.next
         print("->".join(elements) + "-> None")
         
+    # === Exercise Part 2: === 
+    def is_balanced(self, text):
+        '''Return True if all brackets in text are properly matched.
+        Handles: (), [], {}
+        '''
+        stack = []
+        mapping = {")": "(", "}": "{", "]": "["}
+        for char in text:
+            if char in mapping:
+                if not stack or stack[-1] != mapping[char]:
+                    return False
+                stack.pop()
+            elif char in mapping.values():
+                stack.append(char)
+        return not stack
+        
 
-# Test: Create a list and add some values
+# Step 3: Test - create a list and add some values
 '''Notice how insert_at_beginning is O(1) you just update two pointers. 
 But insert_at_end is O(n) you have to walk the entire chain to find the last node.
 '''
@@ -140,7 +157,7 @@ With a regular list, list.pop(0) is O(n) it shifts every remaining element one p
 deque.popleft() is O(1). For a queue with thousands of items, this difference matters.
 '''
         
-# === Part 1 Test methods: ====
+# === Exercise Part 1: Test methods: ====
 ll = LinkedList()
 for val in [10, 20, 30, 40, 50]:
     ll.insert_at_end(val)
@@ -152,6 +169,16 @@ print(f"="*40)
 ll.display()
 print(ll.length())
 ll.delete(30)
-ll.display()
+ll.display() 
 print(ll.to_list())
+
+# === Exercise Part 2: Test Methods: ====
+print("="*40)
+print("Part 2: Test Methods".center(40))
+print(f"="*40)
+print(ll.is_balanced("()"))           # True
+print(ll.is_balanced("({[]})"))       # True
+print(ll.is_balanced("(]"))           # False
+print(ll.is_balanced("([)]"))         # False
+print(ll.is_balanced("hello (world)")) # True
 
