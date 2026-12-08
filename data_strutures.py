@@ -61,8 +61,7 @@ class LinkedList:
             current = current.next
             
         return False    # Case 4: Return False if target not found.
-
-        
+   
     def length(self):
         '''Return the number of nodes in a list. O(n) Time.'''
         if self.head is None:
@@ -74,11 +73,15 @@ class LinkedList:
             count += 1
             current = current.next
         return count
-    
-          
+
     def to_list(self):
         '''Convert the linked list to a Python list. Returns a list of values. O(n) Time.'''
-
+        results = [] 
+        current = self.head
+        while current:
+            results.append(list(current.value))
+            current = current.next
+        return results
     
     def display(self):
         '''Print the list in a readable format.'''
