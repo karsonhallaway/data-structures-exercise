@@ -56,6 +56,12 @@ class LinkedList:
         
     def length(self):
         '''Return the number of nodes in a list. O(n) Time.'''
+        node_list = []
+        current = self.head
+        while current:
+            node_list.append(current.value)
+            current = current.next
+        return len(node_list)
         
         
     def to_list(self):
