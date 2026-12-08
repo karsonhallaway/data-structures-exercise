@@ -1,39 +1,45 @@
 from collections import deque
 
-# Step 1: Define the Node - Each node holds a value and a pointer to the next node.
+# Step 1: Define the Node - Each node holds a value and pointers to the next and previous nodes.
 class Node:
-    '''A single node in a linked list.'''
+    '''A single node in a doubly linked list.'''
     
     def __init__(self, value):
         self.value = value      # The data this node holds
         self.next = None        # Reference to the next node (None if this is the last)
+        self.prev = None        # Reference to the previous node (None if this is the first)
         
     def __repr__(self):
         return f"Node ({self.value})" 
     
-# Step 2: Define the linked list - The linked list itself just needs to know where the chain starts, the head node.
+# Step 2: Define the linked list - The linked list keeps track of both ends of the chain, the head and tail nodes.
 class LinkedList:
-    '''A singly linked list.'''
+    '''A doubly linked list.'''
     
     def __init__(self):
         self.head = None        # The list starts empty.
+        self.tail = None
         
     def insert_at_beginning(self, value):
         '''Adds a new note at the front of the list. O(1) Time. '''
         new_node = Node(value)
         new_node.next = self.head       # New Node points to the old head
+        if self.head is None:           # List empty: New Node is also the tail
+            self.tail = new_node
+        else:
+            self.head.prev = new_node   # Old head points back to New Node
         self.head = new_node        # New Node becomes the new head
         
     def insert_at_end(self, value):
-        '''Add a new node at the end of the list. O(n) Time. Must traverse to the end.'''
+        '''Add a new node at the end of the list. O(1) Time. The tail pointer avoids traversal.'''
         new_node = Node(value)
-        if self.head is None:           # List empty
+        if self.tail is None:           # List empty
             self.head = new_node
+            self.tail = new_node
             return 
-        current = self.head
-        while current.next:          # Walk to the last node
-            current = current.next
-        current.next = new_node         # Last node now point to the new node. 
+        new_node.prev = self.tail       # New Node points back to the old tail
+        self.tail.next = new_node       # Old tail now points to the new node.
+        self.tail = new_node            # New Node becomes the new tail
         
     def search(self, target):
         '''Find a value in the list. Return True/False. O(n) Time.'''
@@ -47,21 +53,22 @@ class LinkedList:
     # === Exercise Part 1: ===
     def delete(self, target):
         '''Remove the first node with the given value. Return True if found, False if not.'''
-        if self.head is None:       # Case 1: empty list
-            return False
-        
-        if self.head.value == target:        # Case 2: Delete the head
-            self.head = self.head.next
-            return True
-        
-        current = self.head         # Case 3: Look one node ahead
-        while current.next:
-            if current.next.value == target:
-                current.next = current.next.next        
+        current = self.head
+        while current:
+            if current.value == target:
+                if current.prev:                        # Skip over current going forward
+                    current.prev.next = current.next
+                else:                                   # Deleting the head
+                    self.head = current.next
+                    
+                if current.next:                        # Skip over current going backward
+                    current.next.prev = current.prev
+                else:                                   # Deleting the tail
+                    self.tail = current.prev
                 return True
             current = current.next
             
-        return False    # Case 4: Return False if target not found.
+        return False    # Target not found (or list empty).
    
     def length(self):
         '''Return the number of nodes in a list. O(n) Time.'''
@@ -92,6 +99,14 @@ class LinkedList:
             elements.append(str(current.value))
             current = current.next
         print("->".join(elements) + "-> None")
+        
+    def display_reverse(self):
+        '''Print the list from tail to head by following prev pointers. O(n) Time.'''
+        current = self.tail
+        while current:
+            print(current.value, end="->")
+            current = current.prev
+        print(" None")
         
     # === Exercise Part 2: === 
     def is_balanced(self, text):
@@ -124,8 +139,8 @@ class TaskProcessor:
         return self.queue.popleft()
 
 # Step 3: Test - create a list and add some values
-'''Notice how insert_at_beginning is O(1) you just update two pointers. 
-But insert_at_end is O(n) you have to walk the entire chain to find the last node.
+'''Notice how insert_at_beginning and insert_at_end are both O(1): you just update a few pointers.
+Without a tail pointer, insert_at_end would be O(n), walking the entire chain to find the last node.
 '''
 my_list = LinkedList()
 my_list.insert_at_beginning(3)
@@ -134,6 +149,7 @@ my_list.insert_at_beginning(1)
 my_list.insert_at_end(4)
 
 my_list.display()
+my_list.display_reverse()
 
 print(my_list.search(3)) 
 print(my_list.search(432)) 
@@ -183,6 +199,7 @@ ll.display()
 print(ll.length())
 ll.delete(30)
 ll.display() 
+ll.display_reverse()
 print(ll.to_list())
 
 # === Exercise Part 2: Test Methods: ====
